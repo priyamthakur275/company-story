@@ -25,9 +25,6 @@ const NARROW_YEAR = 56
  */
 export function FiguresChart({ story, selected, onSelect, unit, onUnitChange }: Props) {
   const { years, adjustments, view } = story
-  const firstView = useRef(view)
-  const [moved, setMoved] = useState(false)
-  if (view !== firstView.current && !moved) setMoved(true) // bars move only to show what a switch changed
   const box = useRef<HTMLDivElement>(null)
   const radios = useId()
   const hatch = useId()
@@ -71,7 +68,7 @@ export function FiguresChart({ story, selected, onSelect, unit, onUnitChange }: 
     profit: row.profitInr === null ? null : row.profitInr / INR_PER_UNIT[unit],
   }))
 
-  const bars = { data, hatch, flagged, hatched: view === 'adjusted', label, animate: moved, maxWidth: Math.min(44, yearWidth * 0.6) }
+  const bars = { data, hatch, flagged, hatched: view === 'adjusted', label, maxWidth: Math.min(44, yearWidth * 0.6) }
   const has = (tone: YearTone) => years.some((y) => y.tone === tone)
   const scrolls = scrollable && years.length > 1
 
@@ -82,7 +79,7 @@ export function FiguresChart({ story, selected, onSelect, unit, onUnitChange }: 
           <h2 className="text-3xl font-semibold tracking-tight">Revenue and profit by year</h2>
           <p className="mt-1 text-soft">Pick a year to read what happened.{scrolls && ' Scroll sideways for earlier years.'}</p>
         </div>
-        <Segmented<FiguresUnit> label="Chart unit" value={unit} onChange={(u) => { setMoved(true); onUnitChange(u) }}
+        <Segmented<FiguresUnit> label="Chart unit" value={unit} onChange={onUnitChange}
           options={[{ value: 'crores', label: '₹ crore' }, { value: 'lakhs', label: '₹ lakh' }]} />
       </div>
 
@@ -149,13 +146,13 @@ interface PanelProps {
   flagged: Set<string>
   hatched: boolean
   label: (value: number) => string
-  animate: boolean
   maxWidth: number
 }
 
-function Panel({ data, field, height, hatch, flagged, hatched, label, animate, maxWidth }: PanelProps) {
+function Panel({ data, field, height, hatch, flagged, hatched, label, maxWidth }: PanelProps) {
   const colour = (value: number) => (field === 'revenue' ? 'var(--color-brand)' : value < 0 ? 'var(--color-loss)' : 'var(--color-gain)')
   const pattern = `${hatch}-${field}`
+  // No animation: after a resize the library slides bars in from their old places, so they briefly sit under the wrong years.
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart accessibilityLayer={false} data={data} margin={{ top: 30, right: 0, bottom: field === 'profit' ? 22 : 6, left: 0 }} barCategoryGap={0}>
@@ -167,7 +164,7 @@ function Panel({ data, field, height, hatch, flagged, hatched, label, animate, m
         </defs>
         <YAxis hide domain={[(min: number) => Math.min(0, min), (max: number) => Math.max(0, max)]} />
         <ReferenceLine y={0} stroke="#b8c2cc" />
-        <Bar dataKey={field} maxBarSize={maxWidth} barSize={maxWidth} isAnimationActive={animate} animationDuration={350}
+        <Bar dataKey={field} maxBarSize={maxWidth} barSize={maxWidth} isAnimationActive={false}
           shape={(p: unknown) => <Column {...(p as ColumnProps)} fill={flagged.has((p as ColumnProps).payload.fy) && hatched ? `url(#${pattern})` : colour((p as ColumnProps).payload[field] ?? 0)} />}>
           <LabelList dataKey={field} content={(p: unknown) => <Value {...(p as ValueProps)} text={label} flagged={flagged.has(data[(p as ValueProps).index]?.fy ?? '')} />} />
         </Bar>

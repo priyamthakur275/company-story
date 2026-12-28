@@ -13,3 +13,4 @@
 - **Long files stay short.** The timeline opens on the latest years, and lists show a few items with a button for the rest.
 - **Dates we doubt stay where they were filed**, with a label. They are never moved, and never repeated in the summary.
 - **The chart loads after the words**, because the chart library is most of the download.
+- **The chart doesn't animate.** When it did, resizing the window made the bars slide past the wrong years for a moment.

@@ -2,6 +2,8 @@
 
 Companies file forms every year, and the raw list is hard to read. This page turns one company's filings into a story a business owner can follow in a minute, and shows every problem in the data beside what was done about it.
 
+**Live page: https://company-story.onrender.com**
+
 The sample company, Tarangini Packaging Private Limited, and all its figures are made up. They come with the brief.
 
 ## What the page shows
@@ -73,9 +75,10 @@ To inspect another file: `npm run inspect -- path/to/file.json`, with `--as-file
 
 ## Deploy
 
-It builds to static files and needs no server, keys or settings.
+It builds to static files, so it needs no server or keys.
 
-- **Vercel**: import the repository and press Deploy. Vercel detects Vite by itself. Each push to `main` updates the site.
+- **Render** (the live page): a static site with build command `npm ci && npm run build`, publish folder `dist` and `NODE_VERSION` set to 22. Each push to `main` updates it.
+- **Vercel**: import the repository and press Deploy. Vercel detects Vite by itself.
 - **GitHub Pages**: in Settings, Pages, set the source to GitHub Actions. Then open the Actions tab and run "Deploy to GitHub Pages".
 - **Netlify**: build command `npm run build`, publish folder `dist`.
 
