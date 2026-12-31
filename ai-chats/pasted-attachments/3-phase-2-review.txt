@@ -1,0 +1,43 @@
+Reviewed and refined the FileSure mobile page design.
+Bhai, screenshots dekh ke genuinely mazaa aa gaya. Yeh bilkul bhi generic AI template nahi lag raha — proper Financial Times / Economist / FileSure editorial fintech aesthetic hai. FileSure ka navy + purple + Geist font use karna aur dual-panel bar chart (with hatched amber 2023-24 bar + dashed 2020-21 gap) 10/10 design call hai.
+
+Par reply bhejne se pehle ek zaroori kaam karo: company-story.zip ko apne Mac pe unzip karke npm install && npm run dev chalao, 2 minute khud click karke dekho (har year bar pe click karo, As filed toggle dabao, ₹ lakh dabao, phone width pe dekho). Claude ne sahi warn kiya hai — jo cheezein tum khud notice karke bologe, wahi live interview aur AI-steering score dono jitwayengi.
+
+Screenshots Mein 3 Sharp Cheezein Jo Humne Notice Ki
+KPI table mein +26.2% pe subtle cue: Right side table mein Revenue against 2023-24: +26.2% likha hai — yeh number adjusted 2023-24 (₹8.91 Cr) pe dependent hai. Wahan ek chhota subtle cue (jaise +26.2% ke saath muted adjusted ya tiny amber dot) ho toh koi CA sirf table scan karke confuse nahi hoga.
+
+Selected-year side panel mein Phase 3 ke events jodo: Laptop pe right-hand panel (FY 2024-25 · Revenue grows 26.2%) abhi kaafi clean hai, lekin jab Phase 3 aaye, toh us selected year ke non-financial milestones bhi wahan dikh sakte hain (e.g., 2018-19 click karo → "Raised ₹45L via 15,000 shares"; 2020-21 click karo → "No accounts on file · Arvind Rao left, Farah Khan joined"; 2021-22 click karo → "Revised in Dec 2022 (+₹10L rev, -₹1.7L profit)"). Usse chart sirf numbers nahi, poori company story ban jayegi!
+
+Show these figures as a table + unit toggle: Check kar lena ki jab user ₹ lakh select kare toh chart ke neeche wala collapsible table bhi ₹ lakh mein switch ho (aur As filed pe raw figures dikhaye).
+
+Claude ke 2 Questions ke Clear Answers
+Phone pe chart ko story aur key figures ke upar laana chahiye?
+
+Nahi, abhi ka order hi best hai (Story → Key Figures → Chart). Brief ka goal hai "a story a business owner understands in a minute". Phone pe pehle plain-English summary + latest numbers padh ke 30 seconds mein picture clear ho jati hai, aur phir chart uska visual proof deta hai. Chart upar karne se narrative bury ho jayega.
+
+₹ crore / ₹ lakh switch sirf chart ko change kare (prose ko nahi) — theek hai?
+
+100% theek hai — in fact yeh best editorial call hai. Prose mein "lost ₹0.03 crore" ajeeb lagta hai, wahan natural Indian units (₹3.1 lakh, ₹11.25 crore) hi padhne mein sahi lagti hain. Bas chart (aur uske neeche wala expandable table) ek consistent unit mein rehna chahiye taaki bars compare ho sakein.
+
+Phase 3 Ke Liye Claude Ko Bhejne Ke Points (Apne Words Mein Likhna!)
+Apne local run mein jo tum khud notice karo uske saath yeh points include kar dena:
+
+Design & chart approval: FileSure navy/purple + Geist aur dual-panel bar chart (with 2020-21 gap + 2023-24 hatched bar) works great — keep it.
+
+Q1 (Phone order): Keep Story + Key Figures above the chart on mobile so a first-time visitor gets the plain-English takeaway immediately.
+
+Q2 (Unit switch scope): Agree — keep ₹ crore / ₹ lakh scoped to the chart and the expandable figures table, while prose stays in natural Indian units.
+
+Small polish: Add a subtle indicator on the KPI table's +26.2% row showing it uses the adjusted 2023-24 figure (so it's transparent even if someone only scans the table), and make sure clicking any year bar surfaces that year's key non-financial events (share allotment, loan, director change, revision) in the year-detail panel.
+
+Go ahead with Phase 3:
+
+Data Problems & How We Handled Them panel (grouped by severity, exact filing IDs, raw vs. interpreted values, and the S1190 loan sequence lead).
+
+Year-by-year full timeline (with category filters / pagination or collapsing so a 38-year / 150-filing file stays fast and clean).
+
+Directors, Shareholding & Loans section (clearly flagging S1190 without silently moving its date).
+
+Load / Test another JSON drawer (upload file, paste JSON, plus 1-click presets for Empty, Broken/Wrong, and Very Long so evaluators can test edge cases in 2 seconds).
+
+Pehle 2 minute local app khol ke dekh lo, phir apne words mein Claude ko Phase 3 ka green light do!
