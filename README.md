@@ -57,6 +57,8 @@ file text → read and check → drop repeats → pick each year's accounts → 
 
 *Adjusted* and *As filed* are an option on the engine, not on the chart. Switching rebuilds the whole story, so the text, figures, chart and table can't disagree.
 
+Every push to GitHub runs the tests, the type check and the build.
+
 More detail: [engine rules](docs/ENGINE.md) and [page decisions](docs/PAGE.md).
 
 ## Run it
@@ -66,7 +68,7 @@ Needs Node 22.12 or later.
 ```
 npm install
 npm run dev        # open the address it prints
-npm test           # engine tests
+npm test           # engine and page tests
 npm run build      # type check and production build, into dist/
 npm run inspect    # print the story and problems in the terminal
 ```

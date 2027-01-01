@@ -10,6 +10,8 @@
 - **An empty slot on the chart says why it is empty**: no accounts, or figures that can't be read. Neither can be mistaken for zero.
 - **Every problem shows four things**: what was wrong, what we did, the filing numbers, and the filed value beside our reading.
 - **One place for errors.** Uploads, pasted text and test files all go to the engine as plain text, so each fault is explained the same way. Broken JSON shows the lines around the fault.
+- **Section links stay in reach.** On a phone they sit under the switch at the top, because the page is long and the problems are well down it.
+- **Phones fold raw values, never explanations.** Every problem shows what was wrong and what we did. Filing numbers and filed values fold away, except on the problems that could change your view.
 - **Long files stay short.** The timeline opens on the latest years, and lists show a few items with a button for the rest.
 - **Dates we doubt stay where they were filed**, with a label. They are never moved, and never repeated in the summary.
 - **The chart loads after the words**, because the chart library is most of the download.

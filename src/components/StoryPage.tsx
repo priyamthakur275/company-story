@@ -22,7 +22,8 @@ interface Props {
   onReset: () => void
 }
 
-const LINKS = [['#figures', 'Figures'], ['#problems', 'Problems'], ['#timeline', 'Year by year'], ['#people', 'Directors, owners, loans']] as const
+/** Address, label, and a shorter label for narrow screens. */
+const LINKS = [['#figures', 'Figures', 'Figures'], ['#problems', 'Problems', 'Problems'], ['#timeline', 'Year by year', 'Years'], ['#people', 'Directors, owners, loans', 'People, loans']] as const
 const textButton = 'font-medium text-brand-deep underline underline-offset-4 hover:text-ink'
 
 export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset }: Props) {
@@ -31,6 +32,7 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
   // Opens on the latest year with figures.
   const selected = story.years.find((y) => y.fy === (picked ?? story.latest?.fy)) ?? story.years.at(-1)
   const { latestFiling, accountsTo } = story.coverage
+  const links = LINKS.filter(([href]) => href !== '#figures' || selected)
   const serious = story.findings.filter((f) => f.severity === 'high').length
 
   return (
@@ -39,7 +41,7 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-5">
           <p className={`shrink-0 font-medium ${story.adjustments.length ? 'hidden sm:block' : ''}`}>A company’s story</p>
           <nav aria-label="Sections" className="mr-auto hidden gap-5 text-sm lg:flex">
-            {LINKS.map(([href, label]) => <a key={href} href={href} className="text-soft hover:text-ink hover:underline hover:underline-offset-4">{label}</a>)}
+            {links.map(([href, label]) => <a key={href} href={href} className="text-soft hover:text-ink hover:underline hover:underline-offset-4">{label}</a>)}
           </nav>
           {story.adjustments.length > 0 && (
             <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
@@ -49,6 +51,11 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
             </div>
           )}
         </div>
+        <nav aria-label="Sections" className="border-t border-line lg:hidden">
+          <div className="mx-auto flex max-w-6xl justify-between px-3 text-sm sm:justify-start sm:gap-4">
+            {links.map(([href, , label]) => <a key={href} href={href} className="px-2 py-2.5 font-medium whitespace-nowrap text-brand-deep hover:text-ink hover:underline hover:underline-offset-4 max-[360px]:px-1.5">{label}</a>)}
+          </div>
+        </nav>
       </header>
 
       <main className="mx-auto max-w-6xl px-5 pb-24">
@@ -79,7 +86,7 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
         </section>
 
         {selected && (
-          <section id="figures" className="mt-16 scroll-mt-10 border-t border-line pt-10 sm:mt-20" aria-label="Revenue and profit">
+          <section id="figures" className="mt-16 scroll-mt-20 lg:scroll-mt-10 border-t border-line pt-10 sm:mt-20" aria-label="Revenue and profit">
             {/* On a phone the year's text comes straight after the chart, so a tap shows its result without scrolling far. */}
             <div className="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
               {story.latest ? (

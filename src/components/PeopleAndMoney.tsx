@@ -14,7 +14,7 @@ export function PeopleAndMoney({ story }: { story: CompanyStory }) {
   const current = story.directors.filter((d) => !d.left)
   const past = story.directors.filter((d) => d.left).reverse()
   return (
-    <section id="people" className="mt-20 scroll-mt-20 border-t border-line pt-10" aria-labelledby="people-title">
+    <section id="people" className="mt-16 scroll-mt-20 border-t border-line pt-10 sm:mt-20" aria-labelledby="people-title">
       <h2 id="people-title" className="text-3xl font-semibold tracking-tight">Directors, owners and loans</h2>
       <p className="mt-3 max-w-[65ch] text-soft">Dates are when each form was filed. The event itself may be a little earlier.</p>
       <div className="mt-8 grid gap-x-14 gap-y-12 lg:grid-cols-3">

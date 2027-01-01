@@ -24,7 +24,7 @@ const HANDLING: Record<Handling, string> = {
 export function Problems({ story }: { story: CompanyStory }) {
   const { findings, counts } = story
   return (
-    <section id="problems" className="mt-20 scroll-mt-20 border-t border-line pt-10" aria-labelledby="problems-title">
+    <section id="problems" className="mt-16 scroll-mt-20 border-t border-line pt-10 sm:mt-20" aria-labelledby="problems-title">
       <h2 id="problems-title" className="text-3xl font-semibold tracking-tight">
         {findings.length === 0 ? 'No problems found in the data' : `${findings.length} ${findings.length === 1 ? 'problem' : 'problems'} in the data, and how we handled ${findings.length === 1 ? 'it' : 'them'}`}
       </h2>
@@ -51,11 +51,11 @@ export function Problems({ story }: { story: CompanyStory }) {
 function Problem({ finding: f }: { finding: Finding }) {
   const [open, setOpen] = useState(false)
   const extras = f.filingIds.length > 0 || f.evidence.length > 0
-  // On a phone, minor problems keep their explanation in view and fold only the filing numbers and raw values.
-  const folds = f.severity === 'low' && extras
+  // On a phone, all but the serious problems keep their explanation in view and fold only the filing numbers and raw values.
+  const folds = f.severity !== 'high' && extras
   const folded = folds && !open
   return (
-    <article id={problemId(f.key)} className="grid scroll-mt-16 gap-x-14 gap-y-3 border-b border-line py-6 target:bg-caution-wash target:shadow-[0_0_0_1rem_var(--color-caution-wash)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+    <article id={problemId(f.key)} className="grid scroll-mt-28 lg:scroll-mt-16 gap-x-14 gap-y-3 border-b border-line py-6 target:bg-caution-wash target:shadow-[0_0_0_1rem_var(--color-caution-wash)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
       <div>
         <h4 className="text-lg leading-snug font-semibold wrap-anywhere">{nowrap(f.title)}</h4>
         <p className="mt-1.5 text-sm font-medium">{HANDLING[f.handling]}</p>

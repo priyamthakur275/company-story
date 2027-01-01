@@ -31,7 +31,7 @@ export function Timeline({ story }: { story: CompanyStory }) {
   const full = filter === 'all' || filter === 'problems'
 
   return (
-    <section id="timeline" className="mt-20 scroll-mt-20 border-t border-line pt-10" aria-labelledby="timeline-title">
+    <section id="timeline" className="mt-16 scroll-mt-20 border-t border-line pt-10 sm:mt-20" aria-labelledby="timeline-title">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <h2 id="timeline-title" className="text-3xl font-semibold tracking-tight">Year by year</h2>
         <Segmented<Filter> label="Show on the timeline" value={filter} onChange={(f) => { setFilter(f); setShowEarlier(false) }}
