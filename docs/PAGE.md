@@ -14,5 +14,6 @@
 - **Phones fold raw values, never explanations.** Every problem shows what was wrong and what we did. Filing numbers and filed values fold away, except on the problems that could change your view.
 - **Long files stay short.** The timeline opens on the latest years, and lists show a few items with a button for the rest.
 - **Dates we doubt stay where they were filed**, with a label. They are never moved, and never repeated in the summary.
-- **The chart loads after the words**, because the chart library is most of the download.
+- **The chart loads when the reader gets near it**, because the chart library is most of the download. The space it needs is kept free, so nothing jumps.
+- **It prints.** On paper or as a PDF the controls go, the colours stay and no problem is split across two pages.
 - **The chart doesn't animate.** When it did, resizing the window made the bars slide past the wrong years for a moment.

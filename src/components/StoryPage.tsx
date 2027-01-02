@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { INR_PER_UNIT, longDate, type CompanyStory, type FiguresView } from '../engine'
 import { AdjustmentNotes } from './AdjustmentNotes'
 import { FiguresTable, type FiguresUnit } from './FiguresTable'
@@ -8,9 +8,10 @@ import { PeopleAndMoney } from './PeopleAndMoney'
 import { Problems } from './Problems'
 import { Segmented } from './Segmented'
 import { Timeline } from './Timeline'
+import { useNear } from './useNear'
 import { YearReader } from './YearReader'
 
-/** The chart library is most of the download, so the words don't wait for it. */
+/** The chart library is most of the download, so it waits until the reader is near the chart. */
 const FiguresChart = lazy(() => import('./FiguresChart').then((m) => ({ default: m.FiguresChart })))
 
 interface Props {
@@ -24,9 +25,13 @@ interface Props {
 
 /** Address, label, and a shorter label for narrow screens. */
 const LINKS = [['#figures', 'Figures', 'Figures'], ['#problems', 'Problems', 'Problems'], ['#timeline', 'Year by year', 'Years'], ['#people', 'Directors, owners, loans', 'People, loans']] as const
+/** As tall as the chart, so links further down the page land in the right place while it loads. */
+const chartSpace = <div className="h-[37.625rem] max-[360px]:h-[39.125rem] sm:h-[33.5rem]" />
 const textButton = 'font-medium text-brand-deep underline underline-offset-4 hover:text-ink'
 
 export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset }: Props) {
+  const figures = useRef<HTMLElement>(null)
+  const nearFigures = useNear(figures)
   const [picked, setPicked] = useState<string | null>(null)
   const [unit, setUnit] = useState<FiguresUnit>(() => (story.years.some((y) => Math.abs(y.accounts?.shown.revenueInr ?? 0) >= INR_PER_UNIT.crores) ? 'crores' : 'lakhs'))
   // Opens on the latest year with figures.
@@ -37,7 +42,7 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line bg-white">
+      <header className="print:hidden sticky top-0 z-10 border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-5">
           <p className={`shrink-0 font-medium ${story.adjustments.length ? 'hidden sm:block' : ''}`}>A company’s story</p>
           <nav aria-label="Sections" className="mr-auto hidden gap-5 text-sm lg:flex">
@@ -66,7 +71,7 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
             {accountsTo ? `Accounts up to FY ${accountsTo}.` : 'No accounts on file.'}
             {latestFiling && ` Latest filing ${longDate(latestFiling)}.`}
           </p>
-          <p className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 wrap-anywhere text-soft">
+          <p className="print:hidden mt-1.5 flex flex-wrap gap-x-5 gap-y-1 wrap-anywhere text-soft">
             {sourceName !== null && <span>Showing: {sourceName}</span>}
             <button type="button" className={textButton} onClick={onOpenFile}>Open another file</button>
             {sourceName !== null && <button type="button" className={textButton} onClick={onReset}>Back to Tarangini Packaging</button>}
@@ -86,12 +91,12 @@ export function StoryPage({ story, sourceName, onViewChange, onOpenFile, onReset
         </section>
 
         {selected && (
-          <section id="figures" className="mt-16 scroll-mt-20 lg:scroll-mt-10 border-t border-line pt-10 sm:mt-20" aria-label="Revenue and profit">
+          <section ref={figures} id="figures" className="mt-16 scroll-mt-20 lg:scroll-mt-10 border-t border-line pt-10 sm:mt-20" aria-label="Revenue and profit">
             {/* On a phone the year's text comes straight after the chart, so a tap shows its result without scrolling far. */}
             <div className="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
               {story.latest ? (
-                <Suspense fallback={<div className="h-[34rem]" />}>
-                  <FiguresChart story={story} selected={selected.fy} onSelect={setPicked} unit={unit} onUnitChange={setUnit} />
+                <Suspense fallback={chartSpace}>
+                  {nearFigures ? <FiguresChart story={story} selected={selected.fy} onSelect={setPicked} unit={unit} onUnitChange={setUnit} /> : chartSpace}
                 </Suspense>
               ) : (
                 <div>

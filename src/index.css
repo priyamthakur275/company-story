@@ -35,3 +35,17 @@
   *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   html { scroll-behavior: auto; }
 }
+
+/* On paper or as a PDF: no controls, colours kept, and nothing split across two pages. */
+@media print {
+  @page { margin: 14mm; }
+  html { font-size: 80%; }
+  *, ::before, ::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  main { padding: 0 !important; }
+  button, fieldset.inline-flex, details:not([open]) { display: none !important; }
+  a { text-decoration: none !important; }
+  section { margin-top: 2rem !important; padding-top: 1.5rem !important; }
+  article, li, dl, #figures > div > div { break-inside: avoid; }
+  h2, h3, h4, #problems > div > div:first-child { break-after: avoid; }
+  article dl { font-size: 0.875rem !important; }
+}
